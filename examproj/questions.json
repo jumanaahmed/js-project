@@ -1,0 +1,108 @@
+
+[
+  {
+    "question": "1-Which keyword is used to declare a variable that can be reassigned?",
+    "options": ["const", "let", "static", "fixed"],
+    "answer": "let"
+  },
+  {
+    "question": "2-What is the output of typeof null?",
+    "options": ["null", "undefined", "object", "number"],
+    "answer": "object"
+  },
+  {
+    "question": "3-Which method adds an element to the end of an array?",
+    "options": ["push()", "pop()", "shift()", "unshift()"],
+    "answer": "push()"
+  },
+  {
+    "question": "4-What does the map() method return?",
+    "options": ["A new array", "A number", "A string", "Nothing"],
+    "answer": "A new array"
+  },
+  {
+    "question": "5-Which event occurs when a user clicks an HTML element?",
+    "options": ["onchange", "onsubmit", "onclick", "onload"],
+    "answer": "onclick"
+  },
+  {
+    "question": "6-What is the result of 5 + '5'?",
+    "options": ["10", "55", "Error", "NaN"],
+    "answer": "55"
+  },
+  {
+    "question": "7-Which method converts a JSON string into a JavaScript object?",
+    "options": ["JSON.stringify()", "JSON.parse()", "JSON.convert()", "JSON.object()"],
+    "answer": "JSON.parse()"
+  },
+  {
+    "question": "8-What does the filter() method do?",
+    "options": [
+      "Changes every element",
+      "Returns matching elements in a new array",
+      "Deletes the original array",
+      "Sorts the array"
+    ],
+    "answer": "Returns matching elements in a new array"
+  },
+  {
+    "question": "9-Which method selects an element using its ID?",
+    "options": [
+      "getElementsByClassName()",
+      "querySelectorAll()",
+      "getElementById()",
+      "getElementsByTagName()"
+    ],
+    "answer": "getElementById()"
+  },
+  {
+    "question": "10-What does addEventListener() do?",
+    "options": [
+      "Creates an HTML element",
+      "Attaches an event handler",
+      "Deletes an event",
+      "Changes CSS styles"
+    ],
+    "answer": "Attaches an event handler"
+  },
+  {
+    "question": "11-Which method removes the last element from an array?",
+    "options": ["shift()", "slice()", "pop()", "splice()"],
+    "answer": "pop()"
+  },
+  {
+    "question": "12-What does setInterval() do?",
+    "options": [
+      "Runs code once after a delay",
+      "Runs code repeatedly at a fixed interval",
+      "Stops a function",
+      "Waits for user input"
+    ],
+    "answer": "Runs code repeatedly at a fixed interval"
+  },
+  {
+    "question": "13-Which keyword is used to handle errors in a Promise chain?",
+    "options": ["then()", "finally()", "catch()", "resolve()"],
+    "answer": "catch()"
+  },
+  {
+    "question": "14-What does the spread operator (...) do with an array?",
+    "options": [
+      "Combines array elements into separate values",
+      "Deletes array elements",
+      "Sorts the array",
+      "Converts it into a string"
+    ],
+    "answer": "Combines array elements into separate values"
+  },
+  {
+    "question": "15-Which method converts a JavaScript object into a JSON string?",
+    "options": [
+      "JSON.parse()",
+      "JSON.stringify()",
+      "JSON.convert()",
+      "JSON.object()"
+    ],
+    "answer": "JSON.stringify()"
+  }
+]

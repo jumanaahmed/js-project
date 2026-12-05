@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 20px;
+        }
+        button,input{
+            padding: 8px;
+            border-radius: 4px;
+            margin: 5px;
+        }
+        #options{
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Exam</h1>
+    <form>
+        <label for="name">Enter your name:</label>
+        <input type="text" id="name">
+        <button type="button" id="btn1">start exam</button>
+    </form>
+
+    <div id="exam" style="display: none;">
+        <p id="timer" style="color: red;">time:  2:00</p>
+        <h2 id="question"></h2>
+        <div id="options"></div>
+
+        <button id="prev">prev</button>
+        <button id="next">next</button>
+    </div>
+    <div id="result" style="display: none;">
+        <h2 id="score"></h2>
+
+    </div>
+
+
+
+
+
+    <script>
+        document.getElementById("btn1").onclick=function(){    
+            if(document.getElementById("name").value==""){
+                alert("please enter your name first")
+
+            }
+            else{
+                document.querySelector("form").style.display="none";
+                document.querySelector("#exam").style.display="block";
+                startTimer();
+            }
+        };
+
+        let questions=[];
+        fetch("questions.json")
+            .then(response=>response.json())
+            .then(data=>{
+                questions=data;
+                displayQuestions();
+            })
+            .catch(error=>{
+                console.log("error:",error);
+            });
+
+
+        let currntOne=0;
+
+        let timeleft = 120;
+        let timeInterval;
+
+
+        function startTimer(){
+            timeInterval=setInterval(function(){
+                timeleft--;
+                if(timeleft<=0){
+                    clearInterval(timeInterval);
+                    showResult();
+                }
+                let mins=Math.floor(timeleft/60);
+                let seconds=timeleft % 60;
+                document.getElementById("timer").innerHTML="time:"+mins+":"+(seconds < 10 ?"0":"")+seconds;
+
+            },1000);
+        }
+
+        function displayQuestions(){
+            document.getElementById("question").innerHTML=questions[currntOne].question;
+            document.getElementById("options").innerHTML="";
+            if(currntOne==0){
+                document.getElementById("prev").style.display="none";
+            }
+            else{
+                document.getElementById("prev").style.display="inline";
+            }
+        
+            
+            questions[currntOne].options.forEach(option => {
+                let radio = document.createElement("input");
+                radio.type="radio";
+                radio.name="answer";
+                radio.id=option;
+                radio.value=option;
+
+                let label=document.createElement("label");
+                label.innerHTML=option;
+                label.htmlFor=option;
+
+                if(answersSaved[currntOne]==option){
+                    radio.checked=true;
+                }
+                document.getElementById("options").appendChild(radio);
+                document.getElementById("options").appendChild(label);
+            });
+
+        }
+        function showResult(){
+            let score=0;
+
+            for(let i =0; i<questions.length;i++){
+                if(answersSaved[i]==questions[i].answer){
+                    score++;
+                }
+            }
+            let percentage=(score/questions.length)*100;
+            document.getElementById("exam").style.display="none";
+            document.getElementById("result").style.display="block";
+
+            if(percentage<50){
+                document.getElementById("score").style.color="red";
+                document.getElementById("score").innerHTML="❌you failed , score: "+score+"/"+questions.length+"<br>"+"percantage:"+percentage+"%";
+            }
+            else{
+                document.getElementById("score").style.color="green";
+                document.getElementById("score").innerHTML="⭐you passed! score:"+score+"/"+questions.length+"<br>"+"percentage:"+percentage+"%";
+            }
+        }
+        let answersSaved =[];
+
+        document.getElementById("next").onclick=function(){
+            let chosenAnswer = document.querySelector('input[name="answer"]:checked');
+            if(chosenAnswer!=null){
+                answersSaved[currntOne]=chosenAnswer.value;
+            };
+            if(currntOne < questions.length -1){
+                currntOne++;
+                displayQuestions();
+            }        
+            else{
+                clearInterval(timeInterval);
+                showResult();
+
+            }
+            
+        };
+
+        document.getElementById("prev").onclick=function(){
+            let chosenAnswer = document.querySelector('input[name="answer"]:checked');
+
+            if(chosenAnswer!=null){
+                answersSaved[currntOne]=chosenAnswer.value;
+            };
+            if(currntOne>0){
+                currntOne--;
+                displayQuestions();
+            }
+
+        }
+
+    </script>
+</body>
+</html>
